@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Kurasi — SiapRemote.my.id</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .admin-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 960px) { .admin-grid { grid-template-columns: 1fr 1.35fr; align-items: start; } }
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border-default);
+      border-radius: 8px; font-family: inherit; font-size: 0.9rem; background: #fff;
+    }
+    .admin-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+    th { font-weight: 700; color: var(--text-secondary); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; border: 1px solid var(--border-default); background: var(--bg-subtle); cursor: pointer; font-weight: 600; }
+    .btn-sm-danger { color: var(--status-error); background: var(--status-error-bg); border-color: #FECACA; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SiapRemote<span class="brand-tld">.my.id</span> · Admin</span>
+      </a>
+      <nav class="topbar-actions">
+        <a href="index.html" class="link-btn">&larr; Kembali ke Situs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="section-header">
+      <div>
+        <h1>Kurasi Listing <code>jobs.json</code></h1>
+        <p class="section-sub">Tambah, edit, atau nonaktifkan tautan referral secara inkremental, lalu unduh <code>jobs.json</code> untuk di-commit ke repo.</p>
+      </div>
+      <div class="action-row" style="margin-top: 0;">
+        <button type="button" id="download-json-btn" class="btn-primary">Unduh jobs.json</button>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <!-- Form -->
+      <section class="workspace-card">
+        <h2 id="form-heading" style="margin-top:0; font-size:1.15rem;">Tambah Peluang Baru</h2>
+        <form id="job-form">
+          <input type="hidden" id="job-id" />
+          <div class="form-field">
+            <label for="job-platform">Platform</label>
+            <input type="text" id="job-platform" placeholder="Mercor, micro1, Outlier, Ethos" required />
+          </div>
+          <div class="form-field">
+            <label for="job-title">Judul Posisi</label>
+            <input type="text" id="job-title" placeholder="Software Engineer — AI Code Evaluation" required />
+          </div>
+          <div class="form-field">
+            <label for="job-category">Kategori</label>
+            <select id="job-category" required>
+              <option value="Engineering">Engineering</option>
+              <option value="AI & Data">AI &amp; Data</option>
+              <option value="Domain Expert">Domain Expert</option>
+              <option value="Design & Creative">Design &amp; Creative</option>
+              <option value="Bilingual & Content">Bilingual &amp; Content</option>
+              <option value="Operations & VA">Operations &amp; VA</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="job-tags">Tags Skill (pisahkan koma, otomatis lowercase)</label>
+            <input type="text" id="job-tags" placeholder="python, typescript, react, sql" required />
+          </div>
+          <div class="form-field">
+            <label for="job-lang">Bahasa yang Dibutuhkan</label>
+            <input type="text" id="job-lang" value="English" required />
+          </div>
+          <div class="form-field">
+            <label for="job-rate">Estimasi Rate</label>
+            <input type="text" id="job-rate" placeholder="$40–$80/jam" required />
+          </div>
+          <div class="form-field">
+            <label for="job-desc">Deskripsi Singkat (Bahasa Indonesia)</label>
+            <textarea id="job-desc" rows="3" required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="job-url">Referral URL</label>
+            <input type="url" id="job-url" placeholder="https://..." required />
+          </div>
+          <div class="form-field">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="job-active" checked style="width:auto;" />
+              <span>Aktif (tampilkan di halaman utama)</span>
+            </label>
+          </div>
+          <div class="action-row">
+            <button type="submit" class="btn-primary">Simpan ke Daftar</button>
+            <button type="button" id="reset-form-btn" class="btn-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Table -->
+      <section class="workspace-card">
+        <h2 style="margin-top:0; font-size:1.15rem;">Daftar Peluang (<span id="job-count">0</span>)</h2>
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform &amp; Judul</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

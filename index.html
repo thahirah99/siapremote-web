@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiapRemote.my.id — Cek Kesiapan CV Global &amp; Peluang Freelance Remote</title>
+  <meta name="description" content="Analisis kesiapan CV global Anda 100% lokal di browser (tanpa simpan data di server) dan temukan peluang freelance remote di Mercor, micro1, Outlier, dan Ethos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Trust Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" aria-label="SiapRemote.my.id Beranda">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SiapRemote<span class="brand-tld">.my.id</span></span>
+      </a>
+      <nav class="topbar-actions" aria-label="Navigasi Utama">
+        <span class="trust-pill-sm">🔒 100% Lokal di Browser</span>
+        <button type="button" class="link-btn" data-open-modal="privacy-modal">Kebijakan Privasi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Section -->
+    <section class="hero-grid" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow-row">
+          <span class="pill pill-success">🔒 100% Diproses di Browser</span>
+          <span class="pill pill-subtle">💸 100% Gratis</span>
+          <span class="pill pill-subtle">🔗 Tautan Referral Independen</span>
+        </div>
+        <h1 id="hero-title">Cek Kesiapan CV Global &amp; Temukan Peluang Freelance Remote</h1>
+        <p class="hero-sub">
+          Unggah PDF atau tempel teks CV Anda (Bahasa Inggris atau Indonesia). Analisis berjalan sepenuhnya di perangkat Anda—tanpa login, tanpa simpan data di server.
+        </p>
+      </div>
+
+      <!-- Placeholder Visual Card (Lightweight SVG Editorial Illustration) -->
+      <aside class="hero-visual" aria-hidden="true">
+        <div class="visual-card">
+          <div class="visual-badge">Global Remote Readiness</div>
+          <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+            <rect x="12" y="16" width="296" height="148" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="28" y="34" width="120" height="12" rx="6" fill="#0F172A"/>
+            <rect x="28" y="56" width="180" height="8" rx="4" fill="#CBD5E1"/>
+            <rect x="28" y="72" width="150" height="8" rx="4" fill="#CBD5E1"/>
+            <rect x="28" y="96" width="84" height="22" rx="11" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+            <text x="41" y="111" fill="#065F46" font-size="10" font-family="sans-serif" font-weight="600">✓ Tanpa NIK</text>
+            <rect x="120" y="96" width="96" height="22" rx="11" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1"/>
+            <text x="132" y="111" fill="#3730A3" font-size="10" font-family="sans-serif" font-weight="600">✓ Metrik Jelas</text>
+            <circle cx="264" cy="70" r="28" fill="#EEF2FF" stroke="#4F46E5" stroke-width="3"/>
+            <text x="264" y="74" text-anchor="middle" fill="#4F46E5" font-size="15" font-family="monospace" font-weight="700">88</text>
+            <rect x="28" y="132" width="264" height="18" rx="6" fill="#F1F5F9"/>
+            <text x="38" y="144" fill="#475569" font-size="9" font-family="sans-serif">Cocok: Mercor · micro1 · Outlier · Ethos</text>
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Privacy Consent + CV Input Card -->
+    <section class="workspace-card" aria-labelledby="workspace-heading">
+      <h2 id="workspace-heading" class="sr-only">Area Analisis CV</h2>
+
+      <!-- UU PDP Consent Gate -->
+      <div class="consent-box" id="consent-box">
+        <label class="consent-label" for="uupdp-consent">
+          <input type="checkbox" id="uupdp-consent" />
+          <span>
+            Saya memahami bahwa CV saya diproses <strong>100% secara lokal di browser</strong> (tidak dikirim atau disimpan ke server mana pun), dan saya menyetujui
+            <button type="button" class="inline-link" data-open-modal="privacy-modal">Kebijakan Privasi</button>
+            serta penggunaan tautan referral independen.
+          </span>
+        </label>
+      </div>
+
+      <!-- Input Tabs -->
+      <div id="input-gate" class="input-gate is-locked" aria-disabled="true">
+        <div class="tabs" role="tablist" aria-label="Metode Input CV">
+          <button type="button" role="tab" id="tab-pdf" aria-selected="true" aria-controls="panel-pdf" class="tab-btn is-active">
+            Unggah PDF
+          </button>
+          <button type="button" role="tab" id="tab-text" aria-selected="false" aria-controls="panel-text" class="tab-btn">
+            Tempel Teks CV
+          </button>
+        </div>
+
+        <!-- Panel PDF -->
+        <div id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" class="tab-panel">
+          <label for="pdf-file-input" class="dropzone" id="pdf-dropzone">
+            <input type="file" id="pdf-file-input" accept="application/pdf" class="sr-only" disabled />
+            <div class="dropzone-icon" aria-hidden="true">📄</div>
+            <p class="dropzone-title">Tarik &amp; lepas file PDF CV di sini, atau klik untuk memilih file</p>
+            <p class="dropzone-sub">Maks. 5 MB · Mendukung CV Bahasa Inggris (disarankan) &amp; Bahasa Indonesia</p>
+            <p class="file-selected-name" id="file-selected-name" hidden></p>
+          </label>
+        </div>
+
+        <!-- Panel Text -->
+        <div id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="tab-panel" hidden>
+          <label for="cv-textarea" class="textarea-label">Tempel isi CV Anda (minimal 50 kata):</label>
+          <textarea
+            id="cv-textarea"
+            class="cv-textarea"
+            rows="8"
+            placeholder="Tempel teks CV Anda di sini (Bahasa Inggris atau Indonesia)..."
+            disabled
+          ></textarea>
+        </div>
+
+        <div id="input-error" class="alert alert-error" role="alert" hidden></div>
+
+        <div class="action-row">
+          <button type="button" id="analyze-btn" class="btn-primary" disabled>
+            Analisis CV &amp; Cari Peluang Cocok
+          </button>
+          <button type="button" id="browse-all-btn" class="btn-secondary">
+            Lihat Semua Peluang Tanpa Cek CV
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section (Progressive Disclosure) -->
+    <section id="results-section" class="results-section" aria-live="polite" hidden>
+      <!-- Part A: CV Feedback -->
+      <div id="cv-feedback-block" class="feedback-block" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Ringkasan &amp; Feedback CV Global</h2>
+            <p class="section-sub">Evaluasi otomatis di browser berdasarkan standar umum rekrutmen remote global.</p>
+          </div>
+          <div class="score-badge-card">
+            <span class="score-label">Skor Kesiapan</span>
+            <span class="score-value" id="score-value">0</span>
+            <span class="score-max">/100</span>
+          </div>
+        </div>
+
+        <div class="diagnostic-grid" id="diagnostic-grid"></div>
+
+        <p class="advisory-note">
+          <strong>Catatan:</strong> Skor ini bersifat edukatif berdasarkan standar umum rekrutmen remote global dan tidak menjamin kelulusan seleksi pada platform mana pun.
+        </p>
+      </div>
+
+      <!-- Part B: Matched Global Referrals -->
+      <div id="jobs-block" class="jobs-block">
+        <div class="section-header">
+          <div>
+            <h2 id="jobs-heading">Peluang Freelance Global yang Cocok</h2>
+            <p class="section-sub">Dikurasi manual dari platform remote terkemuka.</p>
+          </div>
+        </div>
+
+        <div class="disclosure-banner">
+          <strong>Pengungkapan Tautan Referral:</strong> Tautan di bawah adalah tautan referral independen yang dikurasi secara manual. Mengklik tombol akan membuka situs eksternal platform terkait, dan kami dapat menerima komisi referral tanpa biaya tambahan bagi Anda.
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="platform-pills" role="group" aria-label="Filter Platform" id="platform-filters">
+            <button type="button" class="filter-pill is-active" data-platform="ALL">Semua</button>
+            <button type="button" class="filter-pill" data-platform="Mercor">Mercor</button>
+            <button type="button" class="filter-pill" data-platform="micro1">micro1</button>
+            <button type="button" class="filter-pill" data-platform="Outlier">Outlier</button>
+            <button type="button" class="filter-pill" data-platform="Ethos">Ethos</button>
+          </div>
+          <select id="category-filter" class="category-select" aria-label="Filter Kategori">
+            <option value="ALL">Semua Kategori</option>
+            <option value="Engineering">Engineering</option>
+            <option value="AI &amp; Data">AI &amp; Data</option>
+            <option value="Domain Expert">Domain Expert</option>
+            <option value="Design &amp; Creative">Design &amp; Creative</option>
+            <option value="Bilingual &amp; Content">Bilingual &amp; Content</option>
+            <option value="Operations &amp; VA">Operations &amp; VA</option>
+          </select>
+        </div>
+
+        <div id="empty-match-banner" class="alert alert-info" hidden>
+          Belum ada kecocokan spesifik dari kata kunci CV Anda, namun Anda tetap dapat menjelajahi seluruh peluang aktif di bawah ini.
+        </div>
+
+        <div class="jobs-grid" id="jobs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        &copy; 2026 SiapRemote.my.id &middot; Alat Bantu Edukasi &amp; Direktori Referral Independen (Non-LPTKS)
+      </p>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-open-modal="privacy-modal">Kebijakan Privasi</button>
+        <button type="button" class="link-btn" data-open-modal="terms-modal">Syarat &amp; Ketentuan</button>
+        <a href="admin.html" class="link-btn">Kurasi Admin</a>
+      </div>
+      <p class="footer-compliance">
+        PSE Komdigi: Dalam Proses Pendaftaran (Individu) &middot; Tidak memungut biaya apa pun dari pelamar.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal: Kebijakan Privasi -->
+  <div id="privacy-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="privacy-modal-title">Kebijakan Privasi &amp; Transparansi Referral</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3>1. Pemrosesan Data Lokal (Kepatuhan UU PDP)</h3>
+        <p>Situs ini tidak memiliki database dan tidak menyimpan file PDF, teks CV, nama, nomor HP, atau data pribadi Anda di server kami. Ekstraksi PDF dan pencocokan skill dilakukan sepenuhnya di memori browser Anda dan otomatis terhapus saat tab ditutup.</p>
+        <h3>2. Pengungkapan Referral &amp; Non-LPTKS</h3>
+        <p>SiapRemote.my.id adalah direktori informasi independen, bukan penyalur tenaga kerja (LPTKS), dan bukan perwakilan resmi dari Mercor, micro1, Outlier, atau Ethos. Kami tidak memungut biaya apa pun dari pelamar. Jika Anda mendaftar melalui tautan referral, kami dapat menerima komisi dari platform terkait tanpa biaya tambahan bagi Anda.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Syarat & Ketentuan -->
+  <div id="terms-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="terms-modal-title">Syarat &amp; Ketentuan Penggunaan</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>1. Hasil analisis CV bersifat edukatif dan tidak menjamin penerimaan kerja pada platform pihak ketiga.</p>
+        <p>2. Setiap lamaran yang Anda kirimkan melalui tautan eksternal tunduk sepenuhnya pada syarat, ketentuan, dan kebijakan privasi platform tujuan.</p>
+        <p>3. Layanan ini 100% gratis untuk pencari peluang remote/freelance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client-Side PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

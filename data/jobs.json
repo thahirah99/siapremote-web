@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-12-03",
+  "jobs": [
+    {
+      "id": "mercor-rubrics-generalist-01",
+      "platform": "Mercor",
+      "title": "Rubrics Expert — Generalist",
+      "category": "Domain Expert",
+      "tags": [
+        "consulting",
+        "finance",
+        "product management",
+        "strategy",
+        "excel",
+        "spreadsheet",
+        "financial modeling",
+        "presentation",
+        "memo",
+        "research"
+      ],
+      "language_req": "English (Fluent)",
+      "rate_display": "$85–$110/jam",
+      "description": "Menyusun tugas evaluasi AI di lingkungan simulasi perusahaan, membuat golden answer (slide deck, memo, atau model spreadsheet), serta merancang rubrik penilaian. Minimal S1 dengan latar belakang consulting, finance, atau generalist (25+ jam/minggu).",
+      "referral_url": "https://work.mercor.com?referralCode=10a2705b-8c7b-cef8-db27-ff24b6a8d64d&utm_campaign=platform&utm_medium=direct&utm_source=referral",
+      "is_active": true,
+      "added_at": "2026-12-03",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "mercor-consumer-lifestyle-01",
+      "platform": "Mercor",
+      "title": "Consumer & Lifestyle Expert",
+      "category": "Bilingual & Content",
+      "tags": [
+        "marketing",
+        "retail",
+        "e-commerce",
+        "consumer",
+        "lifestyle",
+        "content",
+        "travel",
+        "food",
+        "gaming",
+        "fitness"
+      ],
+      "language_req": "English",
+      "rate_display": "$50–$75/jam",
+      "description": "Pool spesialis kategori konsumen & gaya hidup (olahraga/fitness, pop culture/gaming, kuliner/travel, fashion/retail, smart home). Menulis skenario pertanyaan realistis dan mengevaluasi akurasi serta konteks rekomendasi AI.",
+      "referral_url": "https://work.mercor.com/jobs/list_AAABoKOP0J3agGkWShxFwpQh?referralCode=10a2705b-8c7b-cef8-db27-ff24b6a8d64d&utm_campaign=job&utm_content=list_AAABoKOP0J3agGkWShxFwpQh&utm_medium=direct&utm_source=referral",
+      "is_active": true,
+      "added_at": "2026-12-03",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "id": "mercor-generalist-expert-01",
+      "platform": "Mercor",
+      "title": "Generalist Expert — AI Training & Evaluation",
+      "category": "AI & Data",
+      "tags": [
+        "writing",
+        "editing",
+        "research",
+        "analysis",
+        "critical thinking",
+        "operations",
+        "project management",
+        "teaching",
+        "education",
+        "reasoning"
+      ],
+      "language_req": "English",
+      "rate_display": "$40–$70/jam",
+      "description": "Standing pool untuk generalis dari berbagai latar belakang profesional atau akademis. Menulis prompt & jawaban referensi, menilai penalaran AI, serta menandai kesalahan logika atau instruksi yang tidak terpenuhi. Pembayaran mingguan via Wise/Stripe.",
+      "referral_url": "https://work.mercor.com/jobs/list_AAABoKORCF2dakrez4FCAo_G?referralCode=10a2705b-8c7b-cef8-db27-ff24b6a8d64d&utm_campaign=job&utm_content=list_AAABoKORCF2dakrez4FCAo_G&utm_medium=direct&utm_source=referral",
+      "is_active": true,
+      "added_at": "2026-12-03",
+      "updated_at": "2026-12-03"
+    }
+  ]
+}
